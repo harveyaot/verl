@@ -153,7 +153,7 @@ class MegatronEngine(BaseEngine):
                 # Match verl implementation (need variable_seq_lengths)
                 from megatron.core.transformer.enums import AttnBackend
 
-                provider.attention_backend = AttnBackend.flash
+                provider.attention_backend = AttnBackend.local  # Use local to avoid cuDNN issues
                 provider.variable_seq_lengths = True
                 provider.moe_token_dispatcher_type = "alltoall"
                 provider.moe_router_load_balancing_type = "none"

@@ -223,6 +223,14 @@ def reduce_timing(
     return timing_generate
 
 
+def gather_timing(timing_raw: dict[str, float]) -> dict[str, float]:
+    """Gather and reduce timing information across all processes.
+    
+    Alias for reduce_timing with SUM operation for backward compatibility.
+    """
+    return reduce_timing(timing_raw, reduce_op=dist.ReduceOp.SUM)
+
+
 def topk_reduce_ratio_min_max(timing: float, k: int = 10) -> tuple[float, float, float]:
     """Calculate topk items take-up ratio, and min/max timing across all ranks."""
     if not dist.is_initialized():
